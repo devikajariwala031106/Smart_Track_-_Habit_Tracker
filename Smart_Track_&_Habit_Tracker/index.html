@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Task & Habit Tracker</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <h2>Smart Task & Habit Tracker</h2>
+
+    <div class="box">
+        <div class="row">
+            <div>
+                <input id="tTitle" placeholder="Task Title">
+                <input id="tDesc" placeholder="Description">
+            </div>
+            <div>
+                <select id="tCat">
+                    <option>Work</option>
+                    <option>Study</option>
+                    <option>Fitness</option>
+                    <option>Personal</option>
+                </select>
+                <input id="tDate" type="date">
+            </div>
+        </div>
+        <button id="addBtn">Add Task</button>
+    </div>
+
+    <div class="box">
+        <input id="searchBox" placeholder="Search by title or category">
+        <select id="filterBox">
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="done">Completed</option>
+            <option value="late">Overdue</option>
+        </select>
+    </div>
+
+    <div class="box" id="taskArea"></div>
+
+    <div class="box">
+        <div class="stats" id="dash"></div>
+    </div>
+
+    <script>
+        class Task {
+            constructor(ti, de, ca, da) {
+                this.title = ti
+                this.desc = de
+                this.cat = ca
+                this.date = da
+                this.done = false
+            }
+            toggle() {
+                this.done = !this.done
+            }
+        }
+
+        let list = []
+        let addBtn = document.getElementById("addBtn")
+        let taskArea = document.getElementById("taskArea")
+        let dash = document.getElementById("dash")
+        let searchBox = document.getElementById("searchBox")
+        let filterBox = document.getElementById("filterBox")
+
+        function addTask() {
+            let a = document.getElementById("tTitle").value.trim()
+            let b = document.getElementById("tDesc").value.trim()
+            let c = document.getElementById("tCat").value
+            let d = document.getElementById("tDate").value
+            if (a === "") return
+            list.push(new Task(a, b, c, d))
+            render()
+        }
+
+        function removeTask(i) {
+            list.splice(i, 1)
+            render()
+        }
+
+        function render() {
+            let s = searchBox.value.toLowerCase()
+            let f = filterBox.value
+            taskArea.innerHTML = ""
+            let today = new Date().toISOString().split("T")[0]
+            list.forEach((x, i) => {
+                let show = true
+                if (s !== "") {
+                    if (!(x.title.toLowerCase().includes(s) || x.cat.toLowerCase().includes(s))) show = false
+                }
+                if (f === "pending" && x.done) show = false
+                if (f === "done" && !x.done) show = false
+                if (f === "late" && !(x.date < today && !x.done)) show = false
+                if (show) {
+                    let div = document.createElement("div")
+                    div.className = "taskItem"
+                    let left = document.createElement("div")
+                    left.innerHTML = "<div class='tname'>" + x.title + "</div><small>" + x.cat + " | " + x.date + "</small>"
+                    let right = document.createElement("div")
+                    let bt1 = document.createElement("button")
+                    bt1.textContent = x.done ? "Undo" : "Done"
+                    bt1.onclick = () => { x.toggle(); render() }
+                    let bt2 = document.createElement("button")
+                    bt2.textContent = "Delete"
+                    bt2.style.marginLeft = "8px"
+                    bt2.onclick = () => removeTask(i)
+                    right.appendChild(bt1)
+                    right.appendChild(bt2)
+                    div.appendChild(left)
+                    div.appendChild(right)
+                    taskArea.appendChild(div)
+                }
+            })
+            updateDash()
+        }
+
+        function updateDash() {
+            let t = list.length
+            let d = list.filter(x => x.done).length
+            let p = list.filter(x => !x.done).length
+            let today = new Date().toISOString().split("T")[0]
+            let o = list.filter(x => x.date < today && !x.done).length
+            let pr = t ? Math.round((d / t) * 100) : 0
+            dash.innerHTML = "Total: " + t + "<br>Completed: " + d + "<br>Pending: " + p + "<br>Overdue: " + o + "<br>Progress: " + pr + "%"
+        }
+
+        addBtn.onclick = addTask
+        searchBox.oninput = render
+        filterBox.onchange = render
+    </script>
+
+</body>
+
+</html>

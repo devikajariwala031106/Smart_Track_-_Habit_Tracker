@@ -1,0 +1,73 @@
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial;
+    background: #f3f3f3
+}
+
+h2 {
+    margin-top: 0
+}
+
+.box {
+    background: #fff;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1)
+}
+
+input,
+select {
+    padding: 8px;
+    width: 90%;
+    margin-top: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px
+}
+
+button {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 4px;
+    background: #333;
+    color: #fff;
+    cursor: pointer
+}
+
+button:hover {
+    opacity: .8
+}
+
+.taskItem {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    background: #fafafa;
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+
+.tname {
+    font-weight: bold
+}
+
+small {
+    color: #777
+}
+
+.stats {
+    line-height: 22px
+}
+
+.row {
+    display: flex;
+    gap: 15px
+}
+
+.row div {
+    flex: 1
+}
